@@ -1,0 +1,21 @@
+services:
+  frigate:
+    container_name: frigate
+    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    restart: unless-stopped
+    stop_grace_period: 30s
+    shm_size: "256mb"
+    volumes:
+      - ./config:/config
+      - /mnt/frigate:/media/frigate
+      - /etc/localtime:/etc/localtime:ro
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    ports:
+      - "8971:8971"
+    environment:
+      - TZ=America/Chicago
+    env_file:
+      - .env

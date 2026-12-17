@@ -1,0 +1,43 @@
+# wyze-bridge on the Linux host (Ubuntu) - IDisposable fork
+# This fork is required because the original mrlt8 bridge does not support
+# the Wyze Cam OG. The fork routes the OG through its gwell-proxy,
+# LAN-direct when GWELL_LAN_IPS pins the camera's address (see below).
+# The v2 does NOT work over TUTK here; it uses its native RTSP feed,
+# added to go2rtc as living_room_rtsp (see setup.md section 6).
+# Copy this file to the Linux host at ~/wyze-bridge/docker-compose.yml, fill in
+# the four WYZE values, then: docker compose up -d
+# Web UI with live previews: http://192.168.1.100:5080
+# HLS URL pattern per camera: http://192.168.1.100:1984/api/stream.m3u8?src=<camera_name>
+# Camera names are normalized: lowercase, spaces become underscores.
+#   Garage Cam -> garage_cam
+#   Living Room / Front Door -> verify the exact slug in the WebUI, or
+#   rename the camera in the Wyze app to Front Door (-> front_door).
+
+services:
+  wyze-bridge:
+    image: idisposablegithub365/wyze-bridge:latest
+    container_name: wyze-bridge
+    restart: unless-stopped
+    # Host networking: Docker's bridge NAT can drop the cameras' UDP
+    # return path. Host mode avoids that. With host mode there is no
+    # ports block; the bridge binds host ports directly (5080 WebUI,
+    # 8554 RTSP, 8889 WebRTC, 1984 go2rtc API/HLS).
+    network_mode: host
+    volumes:
+      - ./config:/config # state file, keeps the Wyze login across restarts
+      - ./media:/media # snapshots and recordings land here
+    environment:
+      - WYZE_EMAIL=you@example.com
+      # If the password contains a $, write it as $$ (Compose treats a
+      # lone $ as variable interpolation and mangles the value).
+      - WYZE_PASSWORD=your-wyze-password
+      - WYZE_API_ID=your-wyze-api-id
+      - WYZE_API_KEY=your-wyze-api-key
+      - BRIDGE_IP=192.168.1.100 # host IP, used for WebRTC browser playback
+      # Garage Cam OG, LAN-direct pin (verified Nov 24, 2026). Without
+      # this the proxy uses Wyze's TCP relay, which died after ~12 min.
+      # Reserve 192.168.1.101 for the camera in the router's DHCP so the
+      # pin cannot go stale.
+      - GWELL_LAN_IPS=GW_GC1_XXXXXXXXXXXX=192.168.1.101
+      # If your Wyze account has 2FA enabled, add your TOTP secret:
+      # - WYZE_TOTP_KEY=your-totp-secret

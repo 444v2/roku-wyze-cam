@@ -1,0 +1,57 @@
+# Frigate recording for the two Wyze cameras.
+# Garage stream comes from the existing wyze-bridge on this machine.
+# Living room stream comes directly from the camera RTSP server.
+# Recording only: no object detection, no MQTT, no snapshots.
+# Retention Option B: continuous 7 days, motion 0 days.
+
+mqtt:
+  enabled: false
+
+detect:
+  enabled: false
+
+snapshots:
+  enabled: false
+
+record:
+  enabled: true
+  continuous:
+    days: 7
+  motion:
+    days: 0
+  alerts:
+    retain:
+      days: 0
+  detections:
+    retain:
+      days: 0
+
+go2rtc:
+  streams:
+    garage_cam:
+      - rtsp://192.168.1.100:8554/garage_cam
+
+cameras:
+  garage_cam:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/garage_cam
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+            - detect
+    detect:
+      enabled: false
+    record:
+      enabled: true
+  living_room:
+    ffmpeg:
+      inputs:
+        - path: rtsp://{FRIGATE_LIVING_ROOM_RTSP_USER}:{FRIGATE_LIVING_ROOM_RTSP_PASSWORD}@192.168.1.102:554/live
+          roles:
+            - record
+            - detect
+    detect:
+      enabled: false
+    record:
+      enabled: true

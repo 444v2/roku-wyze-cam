@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="MainScene" extends="Scene">
+  <interface>
+  </interface>
+  <script type="text/brightscript" uri="MainScene.brs" />
+  <children>
+    <Rectangle id="background" width="1280" height="720" color="0x141414FF" />
+
+    <Label id="titleLabel"
+      width="1200" height="60"
+      translation="[40, 30]"
+      text="Wyze Cams"
+      font="font:LargeBoldSystemFont"
+      color="0xFFFFFFFF" />
+
+    <Rectangle id="highlightRect"
+      width="648" height="368"
+      translation="[-4, 116]"
+      color="0xFFFFFFFF" />
+
+    <Poster id="poster0"
+      width="640" height="360"
+      translation="[0, 120]" />
+
+    <Poster id="poster1"
+      width="640" height="360"
+      translation="[640, 120]" />
+
+    <Label id="label0"
+      width="640" height="40"
+      translation="[0, 484]"
+      text=""
+      horizAlign="center"
+      vertAlign="center"
+      font="font:MediumBoldSystemFont"
+      color="0xFFFFFFFF" />
+
+    <Label id="label1"
+      width="640" height="40"
+      translation="[640, 484]"
+      text=""
+      horizAlign="center"
+      vertAlign="center"
+      font="font:MediumBoldSystemFont"
+      color="0xFFFFFFFF" />
+
+    <Label id="hintLabel"
+      width="1200" height="40"
+      translation="[40, 560]"
+      text="Left/Right to pick a camera, OK for live fullscreen. Press * for settings."
+      font="font:SmallSystemFont"
+      color="0xAAAAAAFF" />
+
+    <Label id="statusLabel"
+      width="1200" height="80"
+      translation="[40, 610]"
+      text=""
+      font="font:SmallSystemFont"
+      color="0xFFAA55FF"
+      wrap="true" />
+
+    <Video id="videoPlayer"
+      width="2" height="2"
+      translation="[1278, 718]"
+      disableScreenSaver="true"
+      visible="false" />
+
+    <Rectangle id="playerBar"
+      width="1280" height="64"
+      translation="[0, 656]"
+      color="0x000000AA"
+      visible="false" />
+
+    <Label id="playerLabel"
+      width="1200" height="48"
+      translation="[40, 664]"
+      text=""
+      font="font:MediumBoldSystemFont"
+      color="0xFFFFFFFF"
+      visible="false" />
+
+    <Timer id="refreshTimer" duration="15" repeat="true" />
+
+    <Group id="settingsGroup" visible="false">
+      <Rectangle id="settingsBorder"
+        width="608" height="308"
+        translation="[336, 206]"
+        color="0xFFFFFFFF" />
+      <Rectangle id="settingsPanel"
+        width="600" height="300"
+        translation="[340, 210]"
+        color="0x222222FF" />
+      <Label id="settingsTitle"
+        width="520" height="60"
+        translation="[380, 230]"
+        text="Settings"
+        font="font:LargeBoldSystemFont"
+        color="0xFFFFFFFF" />
+      <Label id="settingsValue"
+        width="520" height="50"
+        translation="[380, 300]"
+        text="Snapshot refresh: 15 seconds"
+        font="font:MediumBoldSystemFont"
+        color="0xFFFFFFFF" />
+      <Label id="settingsHint"
+        width="520" height="80"
+        translation="[380, 360]"
+        text="Left/Right to change (5 to 60 seconds). OK to save, Back to cancel."
+        font="font:SmallSystemFont"
+        color="0xAAAAAAFF"
+        wrap="true" />
+    </Group>
+  </children>
+</component>

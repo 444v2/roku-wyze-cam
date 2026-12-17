@@ -1,0 +1,15 @@
+# Your real camera config (names + LAN URLs). Copy config.example.json
+# to config.json and edit it; config.json never goes in git.
+config.json
+
+# Build output from deploy.ps1 / deploy.sh
+out/
+*.zip
+
+# Secrets
+.env
+frigate/.env
+
+# wyze-bridge runtime state (login session, snapshots, recordings)
+wyze-bridge/config/
+wyze-bridge/media/
